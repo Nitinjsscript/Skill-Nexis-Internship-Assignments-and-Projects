@@ -1,0 +1,128 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Streaming RAG Chatbot API",
+    "description": "A production-ready Retrieval-Augmented Generation (RAG) web service built with **FastAPI**, **ChromaDB**, and **Google Gemini 2.5 Flash**.\n\n### Key Capabilities\n- **Semantic Retrieval:** Searches indexed PDF/TXT documents using ChromaDB.\n- **Real-Time Streaming:** Streams generated tokens incrementally over HTTP.\n- **Grounded Generation:** Restricts responses strictly to retrieved document context.",
+    "contact": {
+      "name": "Nitin Jaiswal",
+      "url": "https://github.com/"
+    },
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/": {
+      "get": {
+        "tags": [
+          "System"
+        ],
+        "summary": "Service Health Check",
+        "description": "Returns the operational status of the API and links to interactive documentation.",
+        "operationId": "health_check__get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/chat": {
+      "post": {
+        "tags": [
+          "RAG Inference"
+        ],
+        "summary": "Query Knowledge Base (Streaming)",
+        "description": "Retrieves relevant document chunks and streams a grounded answer token-by-token.",
+        "operationId": "chat_stream_chat_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChatRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Plain-text chunked token stream.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              },
+              "text/plain": {}
+            }
+          },
+          "400": {
+            "description": "Question cannot be empty."
+          },
+          "422": {
+            "description": "Invalid request schema."
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ChatRequest": {
+        "properties": {
+          "question": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Question",
+            "description": "The user's question to be answered using the indexed knowledge base.",
+            "example": "What is the purpose of NIST SP 1300?"
+          },
+          "top_k": {
+            "type": "integer",
+            "maximum": 10.0,
+            "minimum": 1.0,
+            "title": "Top K",
+            "description": "Number of top matching context chunks to retrieve from ChromaDB.",
+            "default": 3,
+            "example": 4
+          }
+        },
+        "type": "object",
+        "required": [
+          "question"
+        ],
+        "title": "ChatRequest"
+      },
+      "HealthResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "title": "Status",
+            "example": "online"
+          },
+          "service": {
+            "type": "string",
+            "title": "Service",
+            "example": "Streaming RAG Chatbot API"
+          },
+          "docs_url": {
+            "type": "string",
+            "title": "Docs Url",
+            "example": "/docs"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "service",
+          "docs_url"
+        ],
+        "title": "HealthResponse"
+      }
+    }
+  }
+}
