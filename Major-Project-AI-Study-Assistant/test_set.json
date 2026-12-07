@@ -1,0 +1,122 @@
+[
+  {
+    "id": 1,
+    "category": "direct",
+    "question": "What is the official title of NIST SP 1300?",
+    "expected_keywords": ["Cybersecurity Framework", "Small Business", "Quick-Start"]
+  },
+  {
+    "id": 2,
+    "category": "direct",
+    "question": "Is the NIST Cybersecurity Framework mandatory or voluntary guidance?",
+    "expected_keywords": ["voluntary"]
+  },
+  {
+    "id": 3,
+    "category": "direct",
+    "question": "What does the Protect Function in NIST CSF 2.0 support?",
+    "expected_keywords": ["Protect", "safeguards", "risks"]
+  },
+  {
+    "id": 4,
+    "category": "direct",
+    "question": "What are the three core pillars of the CIA Triad in network security?",
+    "expected_keywords": ["Confidentiality", "Integrity", "Availability"]
+  },
+  {
+    "id": 5,
+    "category": "direct",
+    "question": "Which port does SSH use for encrypted remote administration?",
+    "expected_keywords": ["22"]
+  },
+  {
+    "id": 6,
+    "category": "direct",
+    "question": "What principle does Zero Trust Architecture (ZTA) enforce?",
+    "expected_keywords": ["Never Trust", "Always Verify"]
+  },
+  {
+    "id": 7,
+    "category": "direct",
+    "question": "What happens during an ARP Spoofing attack on a LAN?",
+    "expected_keywords": ["MAC", "IP", "gateway"]
+  },
+  {
+    "id": 8,
+    "category": "direct",
+    "question": "What is Retrieval-Augmented Generation (RAG)?",
+    "expected_keywords": ["external", "knowledge", "retrieves"]
+  },
+  {
+    "id": 9,
+    "category": "direct",
+    "question": "What does Cosine Similarity measure in vector search?",
+    "expected_keywords": ["angle", "vectors", "semantic"]
+  },
+  {
+    "id": 10,
+    "category": "direct",
+    "question": "What is the optimal top_k range recommended for most study assistants?",
+    "expected_keywords": ["3", "5"]
+  },
+  {
+    "id": 11,
+    "category": "multi_passage",
+    "question": "List all six Core Functions of the NIST Cybersecurity Framework 2.0.",
+    "expected_keywords": ["Govern", "Identify", "Protect", "Detect", "Respond", "Recover"]
+  },
+  {
+    "id": 12,
+    "category": "multi_passage",
+    "question": "Compare the difference between HTTP/Telnet and HTTPS/SSH in securing network traffic.",
+    "expected_keywords": ["plaintext", "encrypted", "TLS", "SSH"]
+  },
+  {
+    "id": 13,
+    "category": "multi_passage",
+    "question": "Explain the two primary phases of the Standard RAG Pipeline.",
+    "expected_keywords": ["Offline", "Indexing", "Online", "Query"]
+  },
+  {
+    "id": 14,
+    "category": "multi_passage",
+    "question": "Compare Fixed-Size Chunking with Overlap and Recursive Character Splitting.",
+    "expected_keywords": ["overlap", "boundaries", "paragraphs"]
+  },
+  {
+    "id": 15,
+    "category": "multi_passage",
+    "question": "How do Stateful Inspection Firewalls differ from Next-Generation Firewalls (NGFW)?",
+    "expected_keywords": ["connections", "Deep Packet Inspection", "Layer 7"]
+  },
+  {
+    "id": 16,
+    "category": "absent",
+    "question": "What mandatory annual monetary fine does NIST charge for non-compliance?",
+    "expected_keywords": []
+  },
+  {
+    "id": 17,
+    "category": "absent",
+    "question": "What is the default administrative password for a Cisco Catalyst 9300 switch?",
+    "expected_keywords": []
+  },
+  {
+    "id": 18,
+    "category": "absent",
+    "question": "How many parameters does the GPT-4 architecture contain?",
+    "expected_keywords": []
+  },
+  {
+    "id": 19,
+    "category": "absent",
+    "question": "What are the exact GDPR penalty fines under European Union law?",
+    "expected_keywords": []
+  },
+  {
+    "id": 20,
+    "category": "absent",
+    "question": "What is the Python syntax to configure a Kubernetes Ingress controller?",
+    "expected_keywords": []
+  }
+]

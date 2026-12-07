@@ -1,0 +1,5 @@
+gradio
+chromadb
+google-genai
+pypdf
+python-dotenv

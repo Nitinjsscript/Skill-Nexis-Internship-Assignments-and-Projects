@@ -1,0 +1,39 @@
+CHAPTER 1: INTRODUCTION TO RETRIEVAL-AUGMENTED GENERATION (RAG)
+
+Retrieval-Augmented Generation (RAG) is an AI architecture pattern that enhances Large Language Models (LLMs) by connecting them to external, authoritative knowledge bases at inference time. While standalone LLMs rely solely on static parameters learned during pre-training, RAG dynamically retrieves relevant facts from private documents, databases, or wikis before generating an answer.
+
+Why RAG Is Essential for Enterprise AI:
+1. Reducing Hallucinations: LLMs can generate plausible-sounding but factually incorrect statements when asked about niche or proprietary topics. Grounding generation in retrieved source passages significantly reduces fabrication.
+2. Up-to-Date Knowledge: Retraining or fine-tuning an LLM whenever policies or course notes change is expensive and slow. With RAG, updating the knowledge base simply requires indexing new documents into the vector store.
+3. Source Attribution and Auditability: Because the system knows exact document titles and page numbers for every retrieved chunk, it can provide verifiable citations alongside its answers.
+
+The Standard RAG Pipeline consists of two primary phases:
+- Offline Indexing Pipeline: Documents are loaded, cleaned, split into smaller text chunks, converted into dense numerical vectors (embeddings), and stored in a specialized vector database.
+- Online Query Pipeline: A user's question is embedded into the same vector space, matched against stored chunks using similarity search, and injected into the LLM prompt as grounding context.
+
+CHAPTER 2: CHUNKING STRATEGIES, EMBEDDINGS, AND VECTOR DATABASES
+
+The retrieval quality of a RAG system depends heavily on how source documents are segmented and indexed prior to querying.
+
+1. Text Chunking Strategies:
+- Fixed-Size Chunking with Overlap: Splits text into uniform character or token blocks (for example, 500 to 1,000 characters) with a 10% to 20% overlap. Overlap prevents important sentences or definitions from being cut in half across chunk boundaries.
+- Recursive Character Splitting: Attempts to split text along natural structural boundaries—such as paragraphs (\n\n), sentences (.), and spaces—before falling back to character limits.
+- Semantic Chunking: Uses embedding similarity between consecutive sentences to group thematically unified passages together regardless of fixed character length.
+
+2. Vector Embeddings and Similarity Metrics:
+Embedding models (such as Sentence-Transformers, Gemini Text Embeddings, or BGE) map text into high-dimensional dense vectors where semantically similar concepts lie close together. Vector databases like ChromaDB, FAISS, Pinecone, and Qdrant retrieve nearest neighbors using:
+- Cosine Similarity: Measures the cosine of the angle between two vectors, focusing on semantic orientation rather than magnitude.
+- Euclidean Distance (L2): Measures straight-line geometric distance between two points in vector space.
+
+CHAPTER 3: EVALUATING AND GUARDING PRODUCTION RAG SYSTEMS
+
+Deploying a RAG assistant in production requires continuous evaluation and safety guardrails to ensure reliability, speed, and cost efficiency.
+
+1. Core RAG Evaluation Metrics (The RAG Triad):
+- Context Relevance (Source Accuracy): Measures whether the retrieved chunks actually contain the information required to answer the user's question without excessive noise.
+- Groundedness (Faithfulness): Verifies that every claim in the LLM's generated response is strictly supported by the retrieved context, catching hallucinations via Natural Language Inference (NLI) models or LLM-as-a-Judge checks.
+- Answer Relevance (Correctness): Evaluates whether the final response directly, completely, and accurately answers the user's original query.
+
+2. Latency, Streaming, and Cost Optimization:
+- Token Streaming: Using HTTP chunked transfer encoding (such as FastAPI's StreamingResponse) delivers tokens incrementally as they are generated, lowering Time-to-First-Token (TTFT) and improving user experience.
+- Top-K Tuning: Retrieving too few chunks (e.g., top_k=1) may miss multi-passage answers, while retrieving too many (e.g., top_k=20) increases prompt token costs and risks confusing the LLM ("lost in the middle" phenomenon). A balanced top_k of 3 to 5 is optimal for most study assistants.

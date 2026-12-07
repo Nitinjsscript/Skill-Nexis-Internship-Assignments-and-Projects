@@ -1,0 +1,39 @@
+MODULE 1: NETWORK SECURITY FUNDAMENTALS & THE CIA TRIAD
+
+Network security encompasses the policies, practices, and technologies designed to protect the usability, reliability, and integrity of an organization's network and data. The foundational model of information security is the CIA Triad, which consists of three core pillars: Confidentiality, Integrity, and Availability.
+
+1. Confidentiality ensures that sensitive data is accessible only to authorized individuals and systems. Common mechanisms used to enforce confidentiality include symmetric encryption (such as AES-256), asymmetric encryption (such as RSA and Elliptic Curve Cryptography), Virtual Private Networks (VPNs), and strict Role-Based Access Control (RBAC).
+
+2. Integrity guarantees that information remains accurate, complete, and unaltered during storage or transit. Cryptographic hash functions like SHA-256 and SHA-3, Message Authentication Codes (MACs), and Digital Signatures are used to detect unauthorized tampering or corruption of packets.
+
+3. Availability ensures that network services, applications, and data remain accessible to authorized users whenever needed. Availability is protected against hardware failures and Distributed Denial-of-Service (DDoS) attacks using redundant servers, load balancers, RAID storage arrays, and rate-limiting firewalls.
+
+Beyond the CIA Triad, modern network security relies on Defense-in-Depth—a layered security strategy where multiple independent controls (perimeter firewalls, intrusion detection systems, endpoint protection, and network segmentation) protect assets even if one layer is compromised.
+
+MODULE 2: NETWORK PROTOCOLS, FIREWALLS, AND INTRUSION DETECTION
+
+Securing network traffic requires understanding how communication protocols operate across the OSI Model and how perimeter defenses filter malicious packets.
+
+1. Secure vs. Insecure Protocols:
+- HTTP vs. HTTPS: Standard HTTP transmits web traffic in plaintext, making it vulnerable to eavesdropping and Man-in-the-Middle (MitM) attacks. HTTPS wraps HTTP inside Transport Layer Security (TLS 1.3) to encrypt data in transit and verify server identity via X.509 digital certificates.
+- Telnet vs. SSH: Telnet sends administrative commands and passwords in cleartext over TCP port 23. Secure Shell (SSH) uses TCP port 22 to provide encrypted remote administration and secure file transfers.
+- DNS Security (DNSSEC): Standard DNS queries are unauthenticated and susceptible to DNS cache poisoning. DNSSEC adds cryptographic signatures to DNS records so resolvers can verify response authenticity.
+
+2. Firewalls and Network Segmentation:
+- Packet-Filtering Firewalls inspect packet headers (source IP, destination IP, port number, and protocol) against static Access Control Lists (ACLs).
+- Stateful Inspection Firewalls track the state of active network connections and allow return traffic only for established, legitimate sessions.
+- Next-Generation Firewalls (NGFW) perform Deep Packet Inspection (DPI) at Layer 7 to block application-layer exploits, malware payloads, and unauthorized SaaS usage.
+- Zero Trust Architecture (ZTA) replaces traditional perimeter-only trust with the principle of "Never Trust, Always Verify," requiring continuous authentication and micro-segmentation for every user and device.
+
+MODULE 3: COMMON NETWORK ATTACKS AND MITIGATION STRATEGIES
+
+Understanding adversarial attack vectors allows security engineers to deploy targeted countermeasures across enterprise networks.
+
+1. Man-in-the-Middle (MitM) and ARP Spoofing:
+In an ARP Spoofing attack on a Local Area Network (LAN), an attacker sends falsified Address Resolution Protocol (ARP) messages linking their MAC address with the IP address of the default gateway. This intercepts traffic between hosts and the router. Mitigations include Dynamic ARP Inspection (DAI) on managed switches and enforcing end-to-end TLS encryption.
+
+2. Distributed Denial-of-Service (DDoS) Attacks:
+DDoS attacks overwhelm target servers or bandwidth using a botnet of compromised devices. Volumetric attacks (such as UDP floods and DNS amplification) saturate network bandwidth, whereas protocol attacks (such as SYN floods) exhaust server connection tables. Defenses include SYN cookies, Anycast traffic scrubbing centers, and Web Application Firewalls (WAF).
+
+3. Phishing and Lateral Movement:
+Attackers frequently gain initial access via spear-phishing emails containing credential-harvesting links or malicious attachments. Once inside a network, they use techniques like Pass-the-Hash or Kerberoasting to escalate privileges and move laterally across internal servers. Multi-Factor Authentication (MFA), Privileged Access Management (PAM), and Endpoint Detection and Response (EDR) tools are critical for halting lateral movement.
