@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "category": "direct",
+    "question": "What is the full title of NIST SP 1300?",
+    "expected_keywords": ["Cybersecurity Framework 2.0", "Small Business", "Quick-Start Guide"],
+    "expected_answer": "NIST Cybersecurity Framework 2.0: Small Business Quick-Start Guide."
+  },
+  {
+    "id": 2,
+    "category": "direct",
+    "question": "Who is the primary target audience for NIST SP 1300?",
+    "expected_keywords": ["small", "medium", "businesses", "SMB"],
+    "expected_answer": "Small-to-medium sized businesses (SMBs) with modest or no cybersecurity plans in place."
+  },
+  {
+    "id": 3,
+    "category": "direct",
+    "question": "Is the NIST Cybersecurity Framework mandatory or voluntary guidance?",
+    "expected_keywords": ["voluntary"],
+    "expected_answer": "The NIST Cybersecurity Framework is voluntary guidance."
+  },
+  {
+    "id": 4,
+    "category": "direct",
+    "question": "Does NIST SP 1300 replace the main NIST Cybersecurity Framework?",
+    "expected_keywords": ["supplement", "replace"],
+    "expected_answer": "No, it serves as a supplement to the NIST CSF and is not intended to replace it."
+  },
+  {
+    "id": 5,
+    "category": "direct",
+    "question": "What is the purpose of the Govern Function in NIST CSF 2.0?",
+    "expected_keywords": ["Govern", "strategy", "expectations", "policy"],
+    "expected_answer": "Establishes and monitors the organization's cybersecurity risk management strategy, expectations, and policy."
+  },
+  {
+    "id": 6,
+    "category": "direct",
+    "question": "What does the Identify Function help an organization understand?",
+    "expected_keywords": ["Identify", "risks", "assets", "suppliers"],
+    "expected_answer": "Helps determine the current cybersecurity risks to the organization by understanding assets, suppliers, and related risks."
+  },
+  {
+    "id": 7,
+    "category": "direct",
+    "question": "What is the goal of the Protect Function?",
+    "expected_keywords": ["Protect", "safeguards", "prevent", "reduce"],
+    "expected_answer": "Supports the ability to use safeguards to prevent or reduce cybersecurity risks."
+  },
+  {
+    "id": 8,
+    "category": "direct",
+    "question": "What does the Detect Function enable an organization to do?",
+    "expected_keywords": ["Detect", "find", "analyze", "attacks"],
+    "expected_answer": "Enables timely discovery and analysis of anomalies, indicators of compromise, and potential cybersecurity attacks."
+  },
+  {
+    "id": 9,
+    "category": "direct",
+    "question": "What is the objective of the Respond Function?",
+    "expected_keywords": ["Respond", "action", "detected", "incident"],
+    "expected_answer": "Supports the ability to take action regarding a detected cybersecurity incident."
+  },
+  {
+    "id": 10,
+    "category": "direct",
+    "question": "What does the Recover Function support after a cybersecurity incident?",
+    "expected_keywords": ["Recover", "restore", "assets", "operations"],
+    "expected_answer": "Supports the timely restoration of normal operations and assets affected by a cybersecurity incident."
+  },
+  {
+    "id": 11,
+    "category": "multi_passage",
+    "question": "List all six Core Functions of the NIST Cybersecurity Framework 2.0 mentioned across the guide.",
+    "expected_keywords": ["Govern", "Identify", "Protect", "Detect", "Respond", "Recover"],
+    "expected_answer": "Govern, Identify, Protect, Detect, Respond, and Recover."
+  },
+  {
+    "id": 12,
+    "category": "multi_passage",
+    "question": "Besides small-to-medium businesses, what other types of organizations can benefit from NIST SP 1300, and how does it relate to the full CSF?",
+    "expected_keywords": ["non-profits", "government", "schools", "supplement"],
+    "expected_answer": "Non-profits, government agencies, and schools can also use it as a supplement to the full NIST CSF."
+  },
+  {
+    "id": 13,
+    "category": "multi_passage",
+    "question": "Compare the difference between the Detect Function and the Respond Function in managing incidents.",
+    "expected_keywords": ["Detect", "discovery", "Respond", "action"],
+    "expected_answer": "Detect focuses on finding and analyzing potential attacks, while Respond focuses on taking action once an incident is detected."
+  },
+  {
+    "id": 14,
+    "category": "multi_passage",
+    "question": "How do the Protect and Recover Functions work together before and after a cyber event?",
+    "expected_keywords": ["Protect", "safeguards", "Recover", "restore"],
+    "expected_answer": "Protect uses safeguards beforehand to prevent or reduce risks, whereas Recover restores assets and normal operations after an incident occurs."
+  },
+  {
+    "id": 15,
+    "category": "multi_passage",
+    "question": "Summarize how Govern and Identify set the foundation for a small business starting its cybersecurity plan.",
+    "expected_keywords": ["Govern", "strategy", "Identify", "assets"],
+    "expected_answer": "Govern establishes the overarching risk management strategy and policy, while Identify inventories assets and current risks to prioritize protection."
+  },
+  {
+    "id": 16,
+    "category": "absent",
+    "question": "What is the mandatory annual monetary fine charged by NIST for non-compliance with SP 1300?",
+    "expected_keywords": [],
+    "expected_answer": "DECLINE (Not in document)"
+  },
+  {
+    "id": 17,
+    "category": "absent",
+    "question": "Which specific commercial antivirus software brand does NIST SP 1300 recommend purchasing?",
+    "expected_keywords": [],
+    "expected_answer": "DECLINE (Not in document)"
+  },
+  {
+    "id": 18,
+    "category": "absent",
+    "question": "What are the exact GDPR penalty tiers for European Union data breaches?",
+    "expected_keywords": [],
+    "expected_answer": "DECLINE (Not in document)"
+  },
+  {
+    "id": 19,
+    "category": "absent",
+    "question": "How many employees worked at NIST in the year 2024?",
+    "expected_keywords": [],
+    "expected_answer": "DECLINE (Not in document)"
+  },
+  {
+    "id": 20,
+    "category": "absent",
+    "question": "What is the Python code syntax for configuring a firewall in Linux iptables?",
+    "expected_keywords": [],
+    "expected_answer": "DECLINE (Not in document)"
+  }
+]
