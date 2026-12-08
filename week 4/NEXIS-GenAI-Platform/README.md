@@ -109,3 +109,7 @@ uvicorn main:app --reload
 
 ## Foundation & Attribution
 Built upon the **NEXIS SOLUTIONS LLMs** foundational curriculum and codebase architecture.
+
+## Live Deployment
+- **Live Web App:** https://nexis-genai-platform.onrender.com/
+- **Interactive API Docs (Swagger):** https://onrender.com
