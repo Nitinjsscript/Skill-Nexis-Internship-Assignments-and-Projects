@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>NEXIS AI — Production GenAI Platform</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 20px; }
+    .container { max-width: 950px; margin: auto; }
+    .card { background: #1e293b; padding: 20px; border-radius: 12px; margin-bottom: 20px; border: 1px solid #334155; }
+    input, button { padding: 10px 14px; border-radius: 8px; border: 1px solid #475569; font-size: 14px; }
+    input { background: #0f172a; color: #fff; }
+    button { background: #3b82f6; color: white; border: none; cursor: pointer; font-weight: 600; }
+    button:hover { background: #2563eb; }
+    .tabs { display: flex; gap: 10px; margin-bottom: 15px; }
+    .tab-btn { background: #334155; }
+    .tab-btn.active { background: #3b82f6; }
+    #chat-box { height: 340px; overflow-y: auto; background: #0f172a; padding: 15px; border-radius: 8px; margin-bottom: 12px; white-space: pre-wrap; line-height: 1.5; }
+    .msg-user { color: #38bdf8; font-weight: bold; margin-top: 10px; }
+    .msg-ai { color: #e2e8f0; margin-bottom: 12px; }
+    .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .stat { background: #0f172a; padding: 14px; border-radius: 8px; text-align: center; }
+    .stat h3 { margin: 0; color: #38bdf8; font-size: 20px; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <h1>🚀 NEXIS AI — Production GenAI Platform</h1>
+
+  <!-- Auth Section -->
+  <div id="auth-section" class="card">
+    <h2>🔐 User Login / Register</h2>
+    <input id="username" placeholder="Username (e.g. nitin)" />
+    <input id="password" type="password" placeholder="Password" />
+    <button onclick="auth('login')">Login</button>
+    <button onclick="auth('register')" style="background:#10b981;">Register</button>
+    <p id="auth-msg" style="color:#f87171;"></p>
+  </div>
+
+  <!-- Main App Section -->
+  <div id="app-section" class="hidden">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+      <span>Logged in as: <strong id="user-display"></strong></span>
+      <button onclick="logout()" style="background:#ef4444;">Logout</button>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="showTab('chat-tab', this)">💬 Multimodal RAG Chat</button>
+      <button class="tab-btn" onclick="showTab('analytics-tab', this); loadAnalytics();">📊 Usage Analytics</button>
+    </div>
+
+    <!-- Chat & Upload Tab -->
+    <div id="chat-tab" class="card">
+      <div style="margin-bottom:12px;">
+        <strong>📄 Upload Knowledge Base PDF/TXT:</strong>
+        <input type="file" id="doc-file" accept=".pdf,.txt,.md" />
+        <button onclick="uploadDoc()">Index Document</button>
+        <span id="upload-status" style="margin-left:10px; color:#34d399;"></span>
+      </div>
+
+      <div id="chat-box"></div>
+
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <input id="question-input" style="flex:1;" placeholder="Ask a question (remembers conversation history)..." />
+        <input type="file" id="img-input" accept="image/*" title="Optional Image Input" />
+        <button onclick="sendMessage()">Send & Stream</button>
+      </div>
+    </div>
+
+    <!-- Analytics Dashboard Tab -->
+    <div id="analytics-tab" class="card hidden">
+      <h2>📊 Usage & Cost Analytics Dashboard</h2>
+      <div class="grid" id="stats-grid"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  let token = localStorage.getItem("nexis_token") || "";
+  let currentUser = localStorage.getItem("nexis_user") || "";
+  if (token) showApp();
+
+  function showApp() {
+    document.getElementById("auth-section").classList.add("hidden");
+    document.getElementById("app-section").classList.remove("hidden");
+    document.getElementById("user-display").innerText = currentUser;
+  }
+
+  function logout() {
+    localStorage.clear();
+    location.reload();
+  }
+
+  function showTab(tabId, btn) {
+    document.getElementById("chat-tab").classList.add("hidden");
+    document.getElementById("analytics-tab").classList.add("hidden");
+    document.getElementById(tabId).classList.remove("hidden");
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+  }
+
+  async function auth(mode) {
+    const username = document.getElementById("username").value;
+    const password = document.getElementById("password").value;
+    const res = await fetch(`/auth/${mode}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ username, password })
+    });
+    const data = await res.json();
+    if (!res.ok) { document.getElementById("auth-msg").innerText = data.detail; return; }
+    token = data.token; currentUser = data.username;
+    localStorage.setItem("nexis_token", token);
+    localStorage.setItem("nexis_user", currentUser);
+    showApp();
+  }
+
+  async function uploadDoc() {
+    const fileInput = document.getElementById("doc-file");
+    if (!fileInput.files.length) return;
+    const formData = new FormData();
+    formData.append("file", fileInput.files[0]);
+    const res = await fetch("/documents/upload", {
+      method: "POST",
+      headers: { "Authorization": `Bearer ${token}` },
+      body: formData
+    });
+    const data = await res.json();
+    document.getElementById("upload-status").innerText = res.ok ? data.message : data.detail;
+  }
+
+  async function sendMessage() {
+    const qInput = document.getElementById("question-input");
+    const imgInput = document.getElementById("img-input");
+    const chatBox = document.getElementById("chat-box");
+    const question = qInput.value.trim();
+    if (!question) return;
+
+    chatBox.innerHTML += `<div class="msg-user">You: ${question}${imgInput.files.length ? "" : ""}</div>`;
+    const aiDiv = document.createElement("div");
+    aiDiv.className = "msg-ai";
+    aiDiv.innerText = "NEXIS AI: ";
+    chatBox.appendChild(aiDiv);
+
+    const formData = new FormData();
+    formData.append("question", question);
+    if (imgInput.files.length) formData.append("image", imgInput.files[0]);
+
+    qInput.value = ""; imgInput.value = "";
+
+    const res = await fetch("/chat/stream", {
+      method: "POST",
+      headers: { "Authorization": `Bearer ${token}` },
+      body: formData
+    });
+
+    if (!res.ok) {
+      const err = await res.json();
+      aiDiv.innerText += `⚠️ ${err.detail}`;
+      return;
+    }
+
+    const reader = res.body.getReader();
+    const decoder = new TextDecoder();
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      aiDiv.innerText += decoder.decode(value, { stream: true });
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+  }
+
+  async function loadAnalytics() {
+    const res = await fetch("/analytics", { headers: { "Authorization": `Bearer ${token}` } });
+    const d = await res.json();
+    document.getElementById("stats-grid").innerHTML = `
+      <div class="stat"><h3>${d.total_requests}</h3><small>Total Queries</small></div>
+      <div class="stat"><h3>${d.total_tokens}</h3><small>Total Tokens</small></div>
+      <div class="stat"><h3>$${d.total_cost_usd}</h3><small>Total Cost (USD)</small></div>
+      <div class="stat"><h3>${d.avg_latency_ms} ms</h3><small>Avg Latency</small></div>
+    `;
+  }
+</script>
+</body>
+</html>

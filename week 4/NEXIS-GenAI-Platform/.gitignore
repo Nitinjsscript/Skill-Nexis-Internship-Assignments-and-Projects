@@ -1,0 +1,7 @@
+venv/
+.env
+__pycache__/
+*.pyc
+chroma_db/
+nexis_platform.db
+.DS_Store

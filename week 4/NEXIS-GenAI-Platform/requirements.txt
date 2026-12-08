@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+python-multipart
+chromadb
+google-genai
+pypdf
+pillow
+python-dotenv
+passlib[bcrypt]
+PyJWT
