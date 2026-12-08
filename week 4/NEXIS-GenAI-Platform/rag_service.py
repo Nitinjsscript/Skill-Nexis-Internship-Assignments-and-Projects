@@ -46,7 +46,7 @@ def ensure_sample_loaded():
         for fname in os.listdir("sample_docs"):
             index_pdf_or_txt(os.path.join("sample_docs", fname))
 
-async def stream_multimodal_rag(username: str, question: str, image_bytes: bytes | None = None):
+def stream_multimodal_rag(username: str, question: str, image_bytes: bytes | None = None):
     start_time = time.perf_counter()
 
     # 1. Retrieve domain context from ChromaDB
